@@ -1,0 +1,29 @@
+{
+  "name": "react-learning",
+  "version": "1.0.0",
+  "description": "React learning from scracth",
+  "keywords": [],
+  "homepage": "https://github.com/jiledar07yadav/React-learning#readme",
+  "bugs": {
+    "url": "https://github.com/jiledar07yadav/React-learning/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiledar07yadav/React-learning.git"
+  },
+  "license": "ISC",
+  "author": "Jiledar Yadav",
+  "type": "commonjs",
+  "scripts": {
+    "start": "parcel index.html",
+    "build": "parcel build index.html",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}
