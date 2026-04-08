@@ -3,7 +3,12 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import Header from "./component/Header";
 import Body from "./component/Body";
-
+import Modal from "./component/Modal";
+import { createBrowserRouter, RouterProvider, Route, Routes } from "react-router-dom";
+import About from "./component/About";
+import Cart from "./component/Cart";
+import { Outlet } from "react-router-dom";
+import RestMenu from "./component/ResturantMenu";
 // swiggy api data 
 
 //  const restaurantList = [
@@ -71,14 +76,44 @@ import Body from "./component/Body";
 
 
 const Applayout = () => {
-  return(
-  <div className="Container">
-   <Header></Header>
-   <Body></Body>
-  </div>
+  return (
+    <div className="Container">
+      <Header></Header>
+      <Outlet />
+      <Modal></Modal>
+   
+    </div>
   )
-  
+
 }
 
+const Approuter = createBrowserRouter([
+  {
+    index: "/",
+    element: <Applayout />,
+    children: [
+      {
+        index: "/",
+        element: <Body />,
+      },
+      {
+        path: "About",
+        element: <About />,
+      },
+      {
+        path: "Cart",
+        element: <Cart />,
+      },
+      {
+        path: "Resmenu",
+        element: <RestMenu/>,
+      }
+    ]
+  }
+
+
+])
+
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<Applayout/>);
+root.render(<RouterProvider router={Approuter} />);
